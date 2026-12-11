@@ -14,24 +14,25 @@
        01. DESIGN TOKENS — OBSIDIAN CARBON & SWISS PAPER
        ========================================================================== */
     :root {
-      --bg: #070709;
-      --bg-2: #0c0d11;
-      --surface: rgba(15, 16, 22, 0.72);
-      --surface-solid: #101118;
-      --surface-subtle: rgba(255, 255, 255, 0.025);
-      --hairline: rgba(255, 255, 255, 0.08);
-      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --bg: #060608;
+      --bg-2: #0b0c10;
+      --surface: rgba(14, 15, 21, 0.74);
+      --surface-solid: #0f1017;
+      --surface-subtle: rgba(255, 255, 255, 0.03);
+      --hairline: rgba(255, 255, 255, 0.085);
+      --hairline-strong: rgba(255, 255, 255, 0.2);
       --ink: #f4f3ee;
-      --ink-2: #a1a1aa;
-      --ink-3: #63646d;
+      --ink-2: #a4a5ae;
+      --ink-3: #646670;
       --signal: #d4ff3f;
-      --signal-ink: #070709;
+      --signal-ink: #060608;
       --ice: #7dd3fc;
       --emerald: #34d399;
       --amber: #fbbf24;
       --violet: #a78bfa;
-      --spotlight: rgba(212, 255, 63, 0.075);
-      --glass-nav: rgba(7, 7, 9, 0.72);
+      --rose: #fb7185;
+      --spotlight: rgba(212, 255, 63, 0.08);
+      --glass-nav: rgba(6, 6, 8, 0.76);
       --shadow-xl: 0 32px 80px -20px rgba(0, 0, 0, 0.85);
       --font-display: 'Syne', sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -42,24 +43,25 @@
 
     html[data-theme="light"] {
       --bg: #f3f1ec;
-      --bg-2: #eae7df;
-      --surface: rgba(255, 255, 255, 0.76);
+      --bg-2: #e9e6de;
+      --surface: rgba(255, 255, 255, 0.8);
       --surface-solid: #ffffff;
-      --surface-subtle: rgba(12, 13, 17, 0.03);
+      --surface-subtle: rgba(12, 13, 17, 0.035);
       --hairline: rgba(12, 13, 17, 0.1);
-      --hairline-strong: rgba(12, 13, 17, 0.22);
-      --ink: #111216;
-      --ink-2: #4b4d57;
-      --ink-3: #7c7e88;
-      --signal: #111216;
+      --hairline-strong: rgba(12, 13, 17, 0.24);
+      --ink: #101115;
+      --ink-2: #4b4d58;
+      --ink-3: #767884;
+      --signal: #101115;
       --signal-ink: #f3f1ec;
       --ice: #0369a1;
       --emerald: #047857;
       --amber: #b45309;
       --violet: #5b21b6;
-      --spotlight: rgba(17, 18, 22, 0.05);
-      --glass-nav: rgba(243, 241, 236, 0.8);
-      --shadow-xl: 0 30px 60px -20px rgba(17, 18, 22, 0.14);
+      --rose: #be123c;
+      --spotlight: rgba(16, 17, 21, 0.05);
+      --glass-nav: rgba(243, 241, 236, 0.82);
+      --shadow-xl: 0 28px 60px -20px rgba(16, 17, 21, 0.14);
     }
 
     *, *::before, *::after {
@@ -91,58 +93,8 @@
     }
 
     /* ==========================================================================
-       02. CINEMATIC PRELOADER, SHADER CANVAS & FILM GRAIN
+       02. SHADER CANVAS, FILM GRAIN, SCROLL LINE & CHAPTER RAIL
        ========================================================================== */
-    .preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #070709;
-      color: #f4f3ee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: transform 0.75s var(--ease), opacity 0.55s ease;
-    }
-
-    .preloader.done {
-      transform: translateY(-100%);
-      pointer-events: none;
-    }
-
-    .preloader-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .preloader-bar {
-      width: 180px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.14);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .preloader-bar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: #d4ff3f;
-      transform: translateX(-100%);
-      animation: bootSweep 0.6s var(--ease) forwards;
-    }
-
-    @keyframes bootSweep {
-      to { transform: translateX(0); }
-    }
-
     #shader-bg {
       position: fixed;
       inset: 0;
@@ -150,7 +102,6 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.9;
     }
 
     .grain {
@@ -158,7 +109,7 @@
       inset: 0;
       z-index: 9990;
       pointer-events: none;
-      opacity: 0.032;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -172,8 +123,66 @@
       z-index: 1100;
     }
 
+    /* Right-Edge Chapter Rail */
+    .chapter-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-dot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-3);
+      transition: color 0.2s ease;
+    }
+
+    .rail-dot span.rail-lbl {
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .rail-dot:hover span.rail-lbl,
+    .rail-dot.active span.rail-lbl {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rail-pip {
+      width: 14px;
+      height: 2px;
+      background: var(--hairline-strong);
+      border-radius: 999px;
+      transition: width 0.25s var(--ease), background 0.25s ease;
+    }
+
+    .rail-dot.active {
+      color: var(--ink);
+    }
+
+    .rail-dot.active .rail-pip {
+      width: 24px;
+      background: var(--signal);
+    }
+
+    @media (max-width: 1380px) {
+      .chapter-rail { display: none; }
+    }
+
     /* ==========================================================================
-       03. CUSTOM PRECISION CURSOR (DESKTOP POINTER ONLY)
+       03. CUSTOM PRECISION CURSOR
        ========================================================================== */
     .cursor-dot,
     .cursor-ring {
@@ -188,15 +197,15 @@
     }
 
     .cursor-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--signal);
     }
 
     .cursor-ring {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: 1px solid var(--hairline-strong);
       display: flex;
@@ -206,20 +215,20 @@
       font-size: 9px;
       letter-spacing: 0.08em;
       color: var(--signal-ink);
-      transition: width 0.28s var(--ease), height 0.28s var(--ease), background 0.25s ease, border-color 0.25s ease, opacity 0.2s ease;
+      transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
     .cursor-ring.active-label {
-      width: 72px;
-      height: 30px;
+      width: 74px;
+      height: 28px;
       background: var(--signal);
       border-color: var(--signal);
       font-weight: 600;
     }
 
     .cursor-ring.hover-link {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-color: var(--signal);
       background: rgba(212, 255, 63, 0.08);
     }
@@ -229,7 +238,7 @@
     }
 
     /* ==========================================================================
-       04. TOP ARCHITECTURAL HEADER
+       04. HEADER
        ========================================================================== */
     header {
       position: fixed;
@@ -247,17 +256,17 @@
     .header-inner {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 14px 28px;
+      padding: 13px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .brand-mark {
@@ -306,7 +315,7 @@
       color: var(--ink-2);
       font-size: 0.82rem;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       transition: color 0.2s ease, background 0.2s ease;
     }
@@ -329,18 +338,19 @@
 
     .pill-btn {
       height: 34px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
       background: var(--surface-subtle);
       color: var(--ink-2);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .pill-btn:hover {
@@ -348,11 +358,16 @@
       color: var(--ink);
     }
 
+    .pill-btn.on {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
     .kbd {
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       border: 1px solid var(--hairline);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--ink);
     }
 
@@ -372,7 +387,7 @@
     .mobile-sheet {
       display: none;
       position: fixed;
-      top: 63px;
+      top: 61px;
       left: 0;
       right: 0;
       z-index: 999;
@@ -399,12 +414,9 @@
     }
 
     /* ==========================================================================
-       05. LAYOUT CONTAINERS & EDITORIAL HEADINGS
+       05. LAYOUT CONTAINERS & TYPOGRAPHY
        ========================================================================== */
-    main {
-      position: relative;
-      z-index: 2;
-    }
+    main { position: relative; z-index: 2; }
 
     .wrap {
       max-width: 1320px;
@@ -413,8 +425,9 @@
     }
 
     section {
-      padding: 112px 0;
+      padding: 108px 0;
       border-bottom: 1px solid var(--hairline);
+      scroll-margin-top: 62px;
     }
 
     .sec-tag {
@@ -426,21 +439,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .sec-tag span {
-      color: var(--ice);
-    }
+    .sec-tag span { color: var(--ice); }
 
     .sec-title {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-size: clamp(2.15rem, 4.2vw, 3.5rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.04;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sec-title em {
@@ -453,12 +464,11 @@
 
     .sec-lead {
       color: var(--ink-2);
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       max-width: 600px;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
-    /* Spotlight Surface */
     .card {
       position: relative;
       background: var(--surface);
@@ -493,10 +503,10 @@
     .card > * { position: relative; z-index: 1; }
 
     /* ==========================================================================
-       06. MONUMENTAL HERO + LIVE ENGINEERING LAB
+       06. HERO + KINETIC CHOREOGRAPHY + LIVE ENGINEERING LAB
        ========================================================================== */
     .hero {
-      padding: 138px 0 88px;
+      padding: 132px 0 84px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -510,6 +520,21 @@
       align-items: center;
     }
 
+    @keyframes heroUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .h-anim {
+      opacity: 0;
+      animation: heroUp 0.8s var(--ease) forwards;
+    }
+    .h-d1 { animation-delay: 0.04s; }
+    .h-d2 { animation-delay: 0.12s; }
+    .h-d3 { animation-delay: 0.2s; }
+    .h-d4 { animation-delay: 0.28s; }
+    .h-d5 { animation-delay: 0.36s; }
+
     .hero-kicker {
       display: inline-flex;
       align-items: center;
@@ -519,19 +544,19 @@
       border: 1px solid var(--hairline-strong);
       background: var(--surface-subtle);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--ink-2);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-h1 {
       font-family: var(--font-display);
-      font-size: clamp(3.1rem, 6.8vw, 5.6rem);
+      font-size: clamp(3rem, 6.6vw, 5.4rem);
       font-weight: 800;
       line-height: 0.96;
       letter-spacing: -0.045em;
       color: var(--ink);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .hero-h1 .serif-line {
@@ -539,35 +564,32 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.3rem, 4.9vw, 4rem);
       letter-spacing: -0.015em;
       color: var(--ink-2);
       margin-top: 8px;
     }
 
     .hero-copy {
-      font-size: 1.08rem;
+      font-size: 1.07rem;
       color: var(--ink-2);
-      max-width: 560px;
+      max-width: 550px;
       line-height: 1.72;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
-    .hero-copy strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .hero-copy strong { color: var(--ink); font-weight: 600; }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .mag-btn {
-      height: 50px;
-      padding: 0 26px;
+      height: 48px;
+      padding: 0 24px;
       border-radius: 999px;
       font-family: var(--font-sans);
       font-size: 0.9rem;
@@ -582,33 +604,21 @@
       will-change: transform;
     }
 
-    .mag-btn.primary {
-      background: var(--signal);
-      color: var(--signal-ink);
-    }
-
-    .mag-btn.ghost {
-      background: transparent;
-      border-color: var(--hairline-strong);
-      color: var(--ink);
-    }
-
-    .mag-btn.ghost:hover {
-      background: var(--surface-subtle);
-      border-color: var(--ink);
-    }
+    .mag-btn.primary { background: var(--signal); color: var(--signal-ink); }
+    .mag-btn.ghost { background: transparent; border-color: var(--hairline-strong); color: var(--ink); }
+    .mag-btn.ghost:hover { background: var(--surface-subtle); border-color: var(--ink); }
 
     .hero-telemetry {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--hairline);
-      padding-top: 24px;
+      padding-top: 22px;
       gap: 16px;
     }
 
     .tele-cell .tele-num {
       font-family: var(--font-display);
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
@@ -634,7 +644,7 @@
     }
 
     .lab-header {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
@@ -669,14 +679,13 @@
       background: transparent;
       color: var(--ink-3);
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .lab-tab:hover { color: var(--ink); }
-
     .lab-tab.active {
       background: var(--surface-subtle);
       border-color: var(--hairline-strong);
@@ -685,7 +694,7 @@
 
     .lab-body {
       padding: 22px;
-      min-height: 318px;
+      min-height: 330px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -696,7 +705,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      animation: paneIn 0.3s var(--ease);
+      animation: paneIn 0.28s var(--ease);
     }
 
     @keyframes paneIn {
@@ -710,39 +719,45 @@
       background: var(--bg);
       border: 1px solid var(--hairline);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      line-height: 1.6;
+      font-size: 0.73rem;
+      line-height: 1.65;
       color: var(--ink-2);
       word-break: break-all;
     }
 
-    .mono-box strong { color: var(--ink); }
-    .mono-ok { color: var(--emerald); }
+    .mono-ok { color: var(--emerald); font-weight: 600; }
+    .mono-err { color: var(--rose); font-weight: 600; }
     .mono-accent { color: var(--ice); }
 
+    .lab-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .lab-action-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--hairline-strong);
       background: var(--signal);
       color: var(--signal-ink);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.2s ease;
-      width: fit-content;
     }
 
-    .lab-action-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-
-    /* Avani Slider UI */
-    .slider-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .lab-action-btn.secondary {
+      background: transparent;
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.4);
     }
 
+    .lab-action-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Avani SVG Gauge + Sliders */
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
     .slider-label {
       display: flex;
       justify-content: space-between;
@@ -780,14 +795,24 @@
       border: 1px solid var(--hairline);
     }
 
-    .avani-score-num {
-      font-family: var(--font-display);
-      font-size: 1.9rem;
-      font-weight: 800;
-      line-height: 1;
+    .gauge-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
     }
 
-    /* EchoTranslate Wave Canvas */
+    .gauge-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
     #npuWave {
       width: 100%;
       height: 108px;
@@ -796,12 +821,7 @@
       border: 1px solid var(--hairline);
     }
 
-    .lang-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .lang-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .lang-pill {
       padding: 5px 10px;
       border-radius: 7px;
@@ -812,7 +832,6 @@
       font-size: 0.72rem;
       cursor: pointer;
     }
-
     .lang-pill.active {
       border-color: var(--ice);
       color: var(--ice);
@@ -820,31 +839,28 @@
     }
 
     /* ==========================================================================
-       07. ARCHITECTURAL TICKER MARQUEE
+       07. TICKER MARQUEE
        ========================================================================== */
     .marquee-band {
       overflow: hidden;
       border-bottom: 1px solid var(--hairline);
-      padding: 18px 0;
+      padding: 16px 0;
       background: var(--surface-subtle);
     }
 
     .marquee-track {
       display: flex;
       width: max-content;
-      gap: 36px;
+      gap: 34px;
       animation: marquee 34s linear infinite;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-3);
     }
 
-    .marquee-track span strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .marquee-track span strong { color: var(--ink); font-weight: 600; }
 
     @keyframes marquee {
       from { transform: translateX(0); }
@@ -852,7 +868,7 @@
     }
 
     /* ==========================================================================
-       08. IDENTITY BENTO GRID
+       08. IDENTITY BENTO & STICKY EXPERIENCE RAIL
        ========================================================================== */
     .bento {
       display: grid;
@@ -862,19 +878,14 @@
 
     .bento-main {
       grid-column: span 7;
-      padding: 38px;
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 22px;
     }
 
-    .bento-main p {
-      font-size: 1.05rem;
-      color: var(--ink-2);
-      line-height: 1.78;
-    }
-
+    .bento-main p { font-size: 1.04rem; color: var(--ink-2); line-height: 1.78; }
     .bento-main p strong { color: var(--ink); }
 
     .bento-side {
@@ -885,39 +896,25 @@
     }
 
     .stat-tile {
-      padding: 26px 24px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 162px;
+      min-height: 158px;
     }
 
     .stat-tile .big-val {
       font-family: var(--font-display);
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.04em;
       color: var(--ink);
       line-height: 1;
     }
 
-    .stat-tile .stat-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 16px;
-    }
+    .stat-tile .stat-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-top: 14px; }
+    .stat-tile .stat-note { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-3); margin-top: 4px; }
 
-    .stat-tile .stat-note {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--ink-3);
-      margin-top: 4px;
-    }
-
-    /* ==========================================================================
-       09. STICKY EDITORIAL EXPERIENCE RAIL
-       ========================================================================== */
     .sticky-split {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
@@ -925,64 +922,20 @@
       align-items: start;
     }
 
-    .sticky-col {
-      position: sticky;
-      top: 108px;
-    }
-
-    .exp-meta-card {
-      padding: 28px;
-      margin-top: 28px;
-    }
-
-    .exp-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .exp-module {
-      padding: 28px 30px;
-    }
-
-    .exp-module-num {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ice);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .exp-module h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .exp-module p {
-      color: var(--ink-2);
-      font-size: 0.94rem;
-      line-height: 1.7;
-    }
-
+    .sticky-col { position: sticky; top: 96px; }
+    .exp-meta-card { padding: 28px; margin-top: 26px; }
+    .exp-stack { display: flex; flex-direction: column; gap: 18px; }
+    .exp-module { padding: 28px 30px; }
+    .exp-module-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); margin-bottom: 10px; display: block; }
+    .exp-module h3 { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .exp-module p { color: var(--ink-2); font-size: 0.94rem; line-height: 1.7; }
     .exp-module p strong { color: var(--ink); }
 
     /* ==========================================================================
-       10. HACKATHONS (HIGH-CONTRAST CASE CARDS)
+       09. HACKATHONS & PROJECTS
        ========================================================================== */
-    .hack-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .hack-card {
-      padding: 36px;
-      display: flex;
-      flex-direction: column;
-    }
+    .hack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .hack-card { padding: 34px; display: flex; flex-direction: column; }
 
     .award-tag {
       display: inline-flex;
@@ -994,48 +947,20 @@
       font-size: 0.72rem;
       font-weight: 600;
       width: fit-content;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .award-tag.gold {
-      background: rgba(251, 191, 36, 0.12);
-      color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
+    .award-tag.gold { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .award-tag.violet { background: rgba(167, 139, 250, 0.12); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.35); }
 
-    .award-tag.violet {
-      background: rgba(167, 139, 250, 0.12);
-      color: var(--violet);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-    }
-
-    .hack-name {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-
-    .hack-event {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ice);
-      margin: 6px 0 18px;
-    }
-
-    .hack-body {
-      font-size: 0.94rem;
-      color: var(--ink-2);
-      line-height: 1.72;
-      margin-bottom: 14px;
-    }
-
+    .hack-name { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .hack-event { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ice); margin: 6px 0 16px; }
+    .hack-body { font-size: 0.93rem; color: var(--ink-2); line-height: 1.72; margin-bottom: 12px; }
     .hack-body strong { color: var(--ink); }
 
     .svg-pipe {
-      margin: 18px 0 22px;
-      padding: 14px;
+      margin: 16px 0 22px;
+      padding: 13px;
       border-radius: 14px;
       background: var(--bg);
       border: 1px solid var(--hairline);
@@ -1046,30 +971,20 @@
     }
 
     .svg-node {
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--hairline-strong);
       background: var(--surface-subtle);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--ink);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .svg-arrow {
-      font-family: var(--font-mono);
-      color: var(--ice);
-      font-size: 0.78rem;
-      flex-shrink: 0;
-    }
+    .svg-arrow { font-family: var(--font-mono); color: var(--ice); font-size: 0.78rem; flex-shrink: 0; }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
       padding: 5px 11px;
       border-radius: 999px;
@@ -1080,23 +995,9 @@
       color: var(--ink-2);
     }
 
-    /* ==========================================================================
-       11. PROJECTS — DUAL VIEW (GRID + EDITORIAL INDEX)
-       ========================================================================== */
-    .projects-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    /* Projects */
+    .projects-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .f-pill {
       padding: 8px 16px;
@@ -1111,13 +1012,7 @@
     }
 
     .f-pill:hover { border-color: var(--hairline-strong); color: var(--ink); }
-
-    .f-pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 600;
-    }
+    .f-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
 
     .view-switch {
       display: inline-flex;
@@ -1138,42 +1033,22 @@
       cursor: pointer;
     }
 
-    .view-btn.active {
-      background: var(--surface-solid);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
+    .view-btn.active { background: var(--surface-solid); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .projects-grid.list-mode {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .proj-card {
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .projects-grid.list-mode { grid-template-columns: 1fr; gap: 12px; }
+    .proj-card { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
 
     .projects-grid.list-mode .proj-card {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      padding: 24px 30px;
+      padding: 22px 28px;
     }
 
     .projects-grid.list-mode .proj-desc,
-    .projects-grid.list-mode .proj-chips {
-      display: none;
-    }
+    .projects-grid.list-mode .proj-chips { display: none; }
 
     .proj-meta {
       display: flex;
@@ -1182,43 +1057,15 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--ink-3);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .projects-grid.list-mode .proj-meta {
-      margin-bottom: 4px;
-      gap: 16px;
-      justify-content: flex-start;
-    }
-
+    .projects-grid.list-mode .proj-meta { margin-bottom: 4px; gap: 14px; justify-content: flex-start; }
     .proj-cat { color: var(--ice); text-transform: uppercase; letter-spacing: 0.08em; }
-
-    .proj-title {
-      font-family: var(--font-display);
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 12px;
-      line-height: 1.22;
-    }
-
+    .proj-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; line-height: 1.24; }
     .projects-grid.list-mode .proj-title { margin-bottom: 0; }
-
-    .proj-desc {
-      font-size: 0.92rem;
-      color: var(--ink-2);
-      line-height: 1.68;
-      margin-bottom: 22px;
-      flex-grow: 1;
-    }
-
-    .proj-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
+    .proj-desc { font-size: 0.92rem; color: var(--ink-2); line-height: 1.66; margin-bottom: 20px; flex-grow: 1; }
+    .proj-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
     .projects-grid.list-mode .proj-actions { margin-top: 0; flex-shrink: 0; }
 
     .btn-sm {
@@ -1234,62 +1081,67 @@
       transition: all 0.2s ease;
     }
 
-    .btn-sm:hover {
-      border-color: var(--signal);
-      background: var(--signal);
-      color: var(--signal-ink);
-    }
+    .btn-sm:hover { border-color: var(--signal); background: var(--signal); color: var(--signal-ink); }
 
     /* ==========================================================================
-       12. SKILLS MATRIX, CODING RADAR & EDUCATION
+       10. INTERACTIVE CROSS-REFERENCED SKILLS MATRIX
        ========================================================================== */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .skill-tile { padding: 28px; }
-
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .skill-tile { padding: 26px; }
     .skill-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--hairline);
     }
 
-    .skill-head h3 {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink);
-    }
+    .skill-head h3 { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
+    .skill-head span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
 
-    .skill-head span {
+    .skill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-subtle);
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--ink-3);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    /* Coding Profiles */
-    .cp-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      margin-bottom: 24px;
+    .skill-btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
+    .skill-btn.selected {
+      background: var(--signal);
+      color: var(--signal-ink);
+      border-color: var(--signal);
+      font-weight: 600;
     }
 
-    .cp-list-card { padding: 30px; }
+    .skill-proof-bar {
+      margin-top: 22px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       11. CODING PROFILES (SVG DONUT + LIST) & EDUCATION
+       ========================================================================== */
+    .cp-layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; margin-bottom: 24px; }
+    .cp-list-card { padding: 28px; }
 
     .cp-row {
       display: grid;
-      grid-template-columns: 140px 1fr 78px;
+      grid-template-columns: 140px 1fr 74px;
       align-items: center;
       gap: 16px;
-      padding: 15px 12px;
+      padding: 14px 12px;
       border-bottom: 1px solid var(--hairline);
       text-decoration: none;
       color: var(--ink);
@@ -1298,72 +1150,62 @@
     }
 
     .cp-row:last-child { border-bottom: none; }
-    .cp-row:hover { background: var(--surface-subtle); }
+    .cp-row:hover, .cp-row.lit { background: var(--surface-subtle); }
+    .cp-plat { font-weight: 600; font-size: 0.94rem; display: flex; align-items: center; gap: 9px; }
+    .cp-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cp-track { height: 6px; border-radius: 999px; background: var(--hairline); overflow: hidden; }
+    .cp-fill { height: 100%; border-radius: 999px; }
+    .cp-count { text-align: right; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; color: var(--ice); }
 
-    .cp-plat { font-weight: 600; font-size: 0.94rem; }
-
-    .cp-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--hairline);
-      overflow: hidden;
+    .cp-donut-card {
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .cp-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--ice), var(--signal));
-      transform-origin: left;
-      transition: transform 1s var(--ease);
+    .donut-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      flex-shrink: 0;
     }
 
-    .cp-count {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ice);
-    }
-
-    .cp-summary-card {
-      padding: 32px;
+    .donut-center {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .cert-card {
-      padding: 24px 28px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
     }
 
+    .donut-seg {
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    .donut-seg:hover { stroke-width: 16; }
+
+    .certs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .cert-card { padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .cert-card h4 { font-size: 1.02rem; font-weight: 700; color: var(--ink); }
     .cert-card p { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ice); margin-top: 4px; }
 
-    /* Education */
-    .edu-table {
-      border-top: 1px solid var(--hairline);
-    }
-
+    .edu-table { border-top: 1px solid var(--hairline); }
     .edu-row {
       display: grid;
       grid-template-columns: 1.3fr 1fr 0.7fr 0.8fr;
       gap: 20px;
-      padding: 26px 12px;
+      padding: 24px 12px;
       border-bottom: 1px solid var(--hairline);
       align-items: center;
       transition: background 0.2s ease;
     }
-
     .edu-row:hover { background: var(--surface-subtle); }
     .edu-inst { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: var(--ink); }
     .edu-deg { color: var(--ink-2); font-size: 0.92rem; }
@@ -1371,42 +1213,14 @@
     .edu-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); text-align: right; }
 
     /* ==========================================================================
-       13. CONTACT FINALE & FOOTER
+       12. CONTACT FINALE, MODALS & TOAST
        ========================================================================== */
-    .contact-section {
-      border-bottom: none;
-      padding: 120px 0 90px;
-    }
+    .contact-section { border-bottom: none; padding: 112px 0 88px; }
+    .contact-box { padding: 62px 44px; text-align: center; }
+    .contact-title { font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 18px; }
+    .contact-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--ink-2); }
 
-    .contact-box {
-      padding: 64px 48px;
-      text-align: center;
-    }
-
-    .contact-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin-bottom: 20px;
-    }
-
-    .contact-title em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--ink-2);
-    }
-
-    .contact-grid-pills {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 34px 0;
-    }
-
+    .contact-grid-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 32px 0; }
     .contact-pill {
       padding: 13px 20px;
       border-radius: 999px;
@@ -1422,35 +1236,11 @@
       gap: 8px;
       transition: all 0.25s ease;
     }
+    .contact-pill:hover { border-color: var(--signal); background: var(--signal); color: var(--signal-ink); transform: translateY(-2px); }
 
-    .contact-pill:hover {
-      border-color: var(--signal);
-      background: var(--signal);
-      color: var(--signal-ink);
-      transform: translateY(-2px);
-    }
+    footer { border-top: 1px solid var(--hairline); padding: 26px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-3); }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    footer {
-      border-top: 1px solid var(--hairline);
-      padding: 28px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--ink-3);
-    }
-
-    .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* ==========================================================================
-       14. COMMAND PALETTE, INSPECTOR DRAWER & TOAST
-       ========================================================================== */
     .overlay {
       position: fixed;
       inset: 0;
@@ -1463,92 +1253,20 @@
       justify-content: center;
       padding: 90px 20px 24px;
     }
-
     .overlay.open { display: flex; }
 
-    .cmd-box {
-      width: 100%;
-      max-width: 580px;
-      background: var(--surface-solid);
-      border: 1px solid var(--hairline-strong);
-      border-radius: 18px;
-      box-shadow: var(--shadow-xl);
-      overflow: hidden;
-    }
-
-    .cmd-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .cmd-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-    }
-
+    .cmd-box { width: 100%; max-width: 580px; background: var(--surface-solid); border: 1px solid var(--hairline-strong); border-radius: 18px; box-shadow: var(--shadow-xl); overflow: hidden; }
+    .cmd-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--hairline); }
+    .cmd-input { flex: 1; background: transparent; border: none; outline: none; color: var(--ink); font-family: var(--font-sans); font-size: 0.96rem; }
     .cmd-list { max-height: 340px; overflow-y: auto; padding: 8px; }
+    .cmd-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; color: var(--ink-2); }
+    .cmd-row.sel, .cmd-row:hover { background: var(--surface-subtle); color: var(--ink); }
+    .cmd-row span:last-child { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
 
-    .cmd-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      color: var(--ink-2);
-    }
-
-    .cmd-row.sel, .cmd-row:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-
-    .cmd-row span:last-child {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-    }
-
-    .spec-box {
-      width: 100%;
-      max-width: 650px;
-      background: var(--surface-solid);
-      border: 1px solid var(--hairline-strong);
-      border-radius: 22px;
-      padding: 34px;
-      box-shadow: var(--shadow-xl);
-    }
-
-    .spec-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin: 20px 0 26px;
-    }
-
-    .spec-list li {
-      position: relative;
-      padding-left: 20px;
-      color: var(--ink-2);
-      font-size: 0.93rem;
-    }
-
-    .spec-list li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--ice);
-    }
+    .spec-box { width: 100%; max-width: 650px; background: var(--surface-solid); border: 1px solid var(--hairline-strong); border-radius: 22px; padding: 34px; box-shadow: var(--shadow-xl); }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin: 20px 0 26px; }
+    .spec-list li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: 0.93rem; }
+    .spec-list li::before { content: '—'; position: absolute; left: 0; color: var(--ice); }
 
     .toast {
       position: fixed;
@@ -1567,20 +1285,11 @@
       pointer-events: none;
       transition: all 0.3s var(--ease);
     }
-
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* ==========================================================================
-       15. RESPONSIVE BREAKPOINTS
-       ========================================================================== */
     @media (max-width: 1060px) {
       .hero-grid, .sticky-split, .cp-layout { grid-template-columns: 1fr; }
       .sticky-col { position: static; }
@@ -1603,12 +1312,12 @@
       .wrap { padding: 0 18px; }
       .bento-side { grid-template-columns: 1fr; }
       .edu-row { grid-template-columns: 1fr; gap: 6px; }
-      .cp-row { grid-template-columns: 110px 1fr 56px; gap: 10px; }
+      .cp-row { grid-template-columns: 118px 1fr 56px; gap: 10px; }
       .contact-box { padding: 42px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .preloader { display: none !important; }
+      .h-anim { opacity: 1; animation: none; }
       .marquee-track { animation: none; }
       .reveal { opacity: 1; transform: none; }
       * { transition: none !important; }
@@ -1617,22 +1326,25 @@
 </head>
 <body>
 
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <span>NILESH CHOUDHARY // PORTFOLIO</span>
-      <div class="preloader-bar"></div>
-    </div>
-  </div>
-
-  <!-- Custom Cursor -->
+  <!-- Cursor, Scroll Line, WebGL Shader & Film Grain -->
   <div class="cursor-dot" id="cDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cRing" aria-hidden="true"></div>
-
-  <!-- Background WebGL Shader + Grain + Progress -->
   <div class="scroll-line" id="scrollLine"></div>
   <canvas id="shader-bg" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
+
+  <!-- Right-Edge Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Section progress">
+    <a href="#top" class="rail-dot active" data-sec="top"><span class="rail-lbl">00 · INTRO</span><span class="rail-pip"></span></a>
+    <a href="#about" class="rail-dot" data-sec="about"><span class="rail-lbl">01 · IDENTITY</span><span class="rail-pip"></span></a>
+    <a href="#experience" class="rail-dot" data-sec="experience"><span class="rail-lbl">02 · BUILDIT</span><span class="rail-pip"></span></a>
+    <a href="#hackathons" class="rail-dot" data-sec="hackathons"><span class="rail-lbl">03 · HACKATHONS</span><span class="rail-pip"></span></a>
+    <a href="#projects" class="rail-dot" data-sec="projects"><span class="rail-lbl">04 · PROJECTS</span><span class="rail-pip"></span></a>
+    <a href="#skills" class="rail-dot" data-sec="skills"><span class="rail-lbl">05 · STACK</span><span class="rail-pip"></span></a>
+    <a href="#coding" class="rail-dot" data-sec="coding"><span class="rail-lbl">06 · CODING</span><span class="rail-pip"></span></a>
+    <a href="#education" class="rail-dot" data-sec="education"><span class="rail-lbl">07 · EDUCATION</span><span class="rail-pip"></span></a>
+    <a href="#contact" class="rail-dot" data-sec="contact"><span class="rail-lbl">08 · CONTACT</span><span class="rail-pip"></span></a>
+  </aside>
 
   <!-- Header -->
   <header>
@@ -1656,6 +1368,7 @@
       </nav>
 
       <div class="header-actions">
+        <button class="pill-btn" id="sfxToggle" aria-label="Toggle tactile sound">SFX: OFF</button>
         <button class="pill-btn" id="cmdTrigger" aria-label="Command Palette">
           <span>Menu</span>
           <span class="kbd">⌘K</span>
@@ -1679,32 +1392,32 @@
 
   <main>
     <!-- ========================================================================
-         HERO + LIVE INTERACTIVE ENGINEERING LAB
+         HERO + LIVE ENGINEERING LAB
          ======================================================================== -->
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <div class="hero-kicker">
+            <div class="hero-kicker h-anim h-d1">
               <span class="live-dot"></span>
               <span>B.TECH CSE '28 · IARE HYDERABAD · OPEN TO SWE &amp; AI ROLES</span>
             </div>
 
-            <h1 class="hero-h1">
+            <h1 class="hero-h1 h-anim h-d2">
               Nilesh Choudhary
               <span class="serif-line">Systems &amp; On-Device AI.</span>
             </h1>
 
-            <p class="hero-copy">
+            <p class="hero-copy h-anim h-d3">
               Building <strong>cryptographically attested web platforms</strong> (Next.js, Spring Boot, Chrome MV3) and <strong>low-latency edge intelligence</strong> on Qualcomm Hexagon NPUs.
             </p>
 
-            <div class="hero-cta">
+            <div class="hero-cta h-anim h-d4">
               <a href="#projects" class="mag-btn primary" data-cursor="WORK">Explore Projects →</a>
               <a href="#contact" class="mag-btn ghost" data-cursor="MAIL">Get In Touch</a>
             </div>
 
-            <div class="hero-telemetry">
+            <div class="hero-telemetry h-anim h-d5">
               <div class="tele-cell">
                 <div class="tele-num">9.29</div>
                 <div class="tele-lbl">GPA · 4th Sem</div>
@@ -1725,7 +1438,7 @@
           </div>
 
           <!-- Real Live Engineering Lab -->
-          <div class="lab-card reveal" data-cursor="TEST">
+          <div class="lab-card h-anim h-d4" data-cursor="LAB">
             <div class="lab-header">
               <div class="lab-title">
                 <span class="live-dot"></span>
@@ -1736,27 +1449,27 @@
 
             <div class="lab-tabs">
               <button class="lab-tab active" data-lab="hmac">01 · HMAC Attestation</button>
-              <button class="lab-tab" data-lab="avani">02 · Avani Leaf Score</button>
+              <button class="lab-tab" data-lab="avani">02 · Avani Leaf Gauge</button>
               <button class="lab-tab" data-lab="echo">03 · EchoTranslate NPU</button>
             </div>
 
             <div class="lab-body">
-              <!-- Pane 1: Real SHA-256 Challenge Response -->
+              <!-- Pane 1: Real SHA-256 + Replay Attack Simulation -->
               <div class="lab-pane active" id="pane-hmac">
                 <div style="font-size: 0.84rem; color: var(--ink-2);">
-                  Live simulation of <strong style="color:var(--ink);">BuildIT's</strong> anti-spoofing onboarding handshake using real SHA-256 challenge verification.
+                  Test <strong style="color:var(--ink);">BuildIT's</strong> anti-spoofing onboarding flow with live SHA-256 digests and replay-attack rejection.
                 </div>
-                <div class="mono-box" id="hmacOut">
-                  <div><span class="mono-accent">status</span>: ready_for_challenge</div>
-                  <div><span class="mono-accent">checks</span>: [anti_replay, cross_exam_guard, mv3_lock]</div>
+                <div class="mono-box" id="hmacOut"></div>
+                <div class="lab-btn-row">
+                  <button class="lab-action-btn" id="runHmacBtn">Issue Valid Challenge →</button>
+                  <button class="lab-action-btn secondary" id="replayHmacBtn">Simulate Replay Attack</button>
                 </div>
-                <button class="lab-action-btn" id="runHmacBtn">Issue Challenge &amp; Sign →</button>
               </div>
 
-              <!-- Pane 2: Avani Objective Leaf Health Calculator -->
+              <!-- Pane 2: Avani SVG Circular Gauge + Pixel Ratio Sliders -->
               <div class="lab-pane" id="pane-avani">
                 <div style="font-size: 0.82rem; color: var(--ink-2);">
-                  Adjust measured HSV pixel ratios from <strong style="color:var(--ink);">Avani's</strong> Leaf Health heuristic (0–100):
+                  Tune HSV pixel ratios for <strong style="color:var(--ink);">Avani's</strong> objective Leaf Health Score (0–100):
                 </div>
                 <div class="slider-row">
                   <div class="slider-label"><span>Chlorophyll (Healthy Green)</span><span id="vChl">74%</span></div>
@@ -1771,15 +1484,23 @@
                   <input type="range" class="studio-range" id="rNec" min="0" max="100" value="8" />
                 </div>
                 <div class="avani-readout">
-                  <div class="avani-score-num" id="avaniScore" style="color: var(--emerald);">76</div>
+                  <div class="gauge-wrap">
+                    <svg width="58" height="58" viewBox="0 0 58 58">
+                      <circle cx="29" cy="29" r="24" fill="none" stroke="var(--hairline-strong)" stroke-width="5" />
+                      <circle id="avaniRing" cx="29" cy="29" r="24" fill="none" stroke="var(--emerald)" stroke-width="5"
+                        stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="36"
+                        transform="rotate(-90 29 29)" style="transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;" />
+                    </svg>
+                    <div class="gauge-num" id="avaniScore">76</div>
+                  </div>
                   <div>
-                    <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink);" id="avaniState">MODERATE VIGOR</div>
-                    <div style="font-size: 0.76rem; color: var(--ink-3);">Computed from HSV pixel distribution, not raw softmax</div>
+                    <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink);" id="avaniState">HEALTHY FOLIAGE</div>
+                    <div style="font-size: 0.75rem; color: var(--ink-3);">Derived from HSV pixel distribution, not raw softmax</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Pane 3: EchoTranslate NPU Pipeline Visualizer -->
+              <!-- Pane 3: EchoTranslate NPU Pipeline -->
               <div class="lab-pane" id="pane-echo">
                 <div style="font-size: 0.82rem; color: var(--ink-2);">
                   <strong style="color:var(--ink);">Whisper on Hexagon NPU (QNN)</strong> + Sarvam AI (Bulbul TTS) live voice-preserving telemetry:
@@ -1803,34 +1524,20 @@
     <!-- Marquee -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span><strong>NEXT.JS</strong> &amp; TYPESCRIPT</span>
-        <span>·</span>
-        <span><strong>SPRING BOOT</strong> &amp; JWT</span>
-        <span>·</span>
-        <span><strong>CHROME MV3</strong> EXTENSION SECURITY</span>
-        <span>·</span>
-        <span><strong>QUALCOMM HEXAGON NPU</strong> (QNN)</span>
-        <span>·</span>
-        <span><strong>ONNX RUNTIME</strong> COMPUTER VISION</span>
-        <span>·</span>
-        <span><strong>FASTAPI</strong> &amp; FLASK</span>
-        <span>·</span>
-        <span><strong>685+ DSA</strong> SOLVED</span>
-        <span>·</span>
-        <span><strong>NEXT.JS</strong> &amp; TYPESCRIPT</span>
-        <span>·</span>
-        <span><strong>SPRING BOOT</strong> &amp; JWT</span>
-        <span>·</span>
-        <span><strong>CHROME MV3</strong> EXTENSION SECURITY</span>
-        <span>·</span>
-        <span><strong>QUALCOMM HEXAGON NPU</strong> (QNN)</span>
-        <span>·</span>
-        <span><strong>ONNX RUNTIME</strong> COMPUTER VISION</span>
-        <span>·</span>
-        <span><strong>FASTAPI</strong> &amp; FLASK</span>
-        <span>·</span>
-        <span><strong>685+ DSA</strong> SOLVED</span>
-        <span>·</span>
+        <span><strong>NEXT.JS</strong> &amp; TYPESCRIPT</span><span>·</span>
+        <span><strong>SPRING BOOT</strong> &amp; JWT</span><span>·</span>
+        <span><strong>CHROME MV3</strong> EXTENSION SECURITY</span><span>·</span>
+        <span><strong>QUALCOMM HEXAGON NPU</strong> (QNN)</span><span>·</span>
+        <span><strong>ONNX RUNTIME</strong> COMPUTER VISION</span><span>·</span>
+        <span><strong>FASTAPI</strong> &amp; FLASK</span><span>·</span>
+        <span><strong>685+ DSA</strong> SOLVED</span><span>·</span>
+        <span><strong>NEXT.JS</strong> &amp; TYPESCRIPT</span><span>·</span>
+        <span><strong>SPRING BOOT</strong> &amp; JWT</span><span>·</span>
+        <span><strong>CHROME MV3</strong> EXTENSION SECURITY</span><span>·</span>
+        <span><strong>QUALCOMM HEXAGON NPU</strong> (QNN)</span><span>·</span>
+        <span><strong>ONNX RUNTIME</strong> COMPUTER VISION</span><span>·</span>
+        <span><strong>FASTAPI</strong> &amp; FLASK</span><span>·</span>
+        <span><strong>685+ DSA</strong> SOLVED</span><span>·</span>
       </div>
     </div>
 
@@ -1914,7 +1621,7 @@
                 <span class="chip">RBAC</span>
               </div>
               <div style="margin-top: 20px;">
-                <a href="https://github.com/DNileshChoudhary" target="_blank" rel="noopener noreferrer" class="btn-sm" data-cursor="CODE">GitHub ↗</a>
+                <a href="https://github.com/DNileshChoudhary" target="_blank" rel="noopener noreferrer" class="btn-sm" data-cursor="CODE ↗">GitHub ↗</a>
               </div>
             </div>
           </div>
@@ -1932,7 +1639,7 @@
               <p>Implemented challenge-response attestation with <strong>anti-replay and cross-exam checks</strong>, per-exam/environment toggles, and automated security test suites to eliminate API spoofing during exam onboarding.</p>
             </article>
 
-            <article class="card exp-module-num-card card exp-module reveal">
+            <article class="card exp-module reveal">
               <span class="exp-module-num">MODULE 03 // IDE &amp; WORKBOOK PIPELINE</span>
               <h3>Laboratory IDE, Grading &amp; A4 PDF Generator</h3>
               <p>Enhanced the coding IDE and grading workflow with <strong>batch marks awarding</strong>, keyboard navigation, local draft persistence, standardized Run/Submit/Resume flows, and multi-page A4 lab record PDF exports with status tagging.</p>
@@ -1958,7 +1665,6 @@
         <p class="sec-lead">High-stakes prototypes combining edge neural networks, computer vision guardrails, and multilingual voice interfaces.</p>
 
         <div class="hack-grid">
-          <!-- Avani -->
           <article class="card hack-card reveal">
             <span class="award-tag gold">🏆 3rd Prize (INR 10,000) · Oct 2026</span>
             <h3 class="hack-name">Avani</h3>
@@ -1991,7 +1697,6 @@
             </div>
           </article>
 
-          <!-- EchoTranslate -->
           <article class="card hack-card reveal">
             <span class="award-tag violet">⚡ Shortlisted Finalist · Bengaluru · July 2026</span>
             <h3 class="hack-name">EchoTranslate</h3>
@@ -2047,23 +1752,15 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-          <!-- STMS -->
           <article class="card proj-card reveal" data-cat="fullstack">
             <div>
-              <div class="proj-meta">
-                <span class="proj-cat">Full-Stack · SaaS</span>
-                <span>May 2026</span>
-              </div>
+              <div class="proj-meta"><span class="proj-cat">Full-Stack · SaaS</span><span>May 2026</span></div>
               <h3 class="proj-title">Smart Task Management System (STMS)</h3>
               <p class="proj-desc">Full-stack task portal with JWT &amp; Google OAuth authentication, Groq API AI schedule generation, calendar sync, file attachments, and an Admin analytics dashboard (Chart.js) deployed on Vercel &amp; Render.</p>
             </div>
             <div>
               <div class="chip-row proj-chips">
-                <span class="chip">React.js</span>
-                <span class="chip">Spring Boot</span>
-                <span class="chip">MySQL</span>
-                <span class="chip">JWT / OAuth</span>
-                <span class="chip">Groq API</span>
+                <span class="chip">React.js</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">JWT / OAuth</span><span class="chip">Groq API</span>
               </div>
               <div class="proj-actions">
                 <a href="https://stms-xi.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-sm" data-cursor="LIVE ↗">Live Demo ↗</a>
@@ -2072,23 +1769,15 @@
             </div>
           </article>
 
-          <!-- Grade Predictor -->
           <article class="card proj-card reveal" data-cat="aiml">
             <div>
-              <div class="proj-meta">
-                <span class="proj-cat">Machine Learning</span>
-                <span>Jan 2026</span>
-              </div>
+              <div class="proj-meta"><span class="proj-cat">Machine Learning</span><span>Jan 2026</span></div>
               <h3 class="proj-title">Grade Predictor</h3>
               <p class="proj-desc">End-to-end ML web app predicting student grades from attendance, assignment scores, and historical data — covering preprocessing, feature engineering, model evaluation, and Flask REST API deployment.</p>
             </div>
             <div>
               <div class="chip-row proj-chips">
-                <span class="chip">Python</span>
-                <span class="chip">Flask</span>
-                <span class="chip">scikit-learn</span>
-                <span class="chip">pandas</span>
-                <span class="chip">NumPy</span>
+                <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">NumPy</span>
               </div>
               <div class="proj-actions">
                 <a href="https://github.com/DNileshChoudhary/GradePredictor" target="_blank" rel="noopener noreferrer" class="btn-sm" data-cursor="CODE ↗">GitHub ↗</a>
@@ -2097,22 +1786,15 @@
             </div>
           </article>
 
-          <!-- Java Console -->
           <article class="card proj-card reveal" data-cat="core">
             <div>
-              <div class="proj-meta">
-                <span class="proj-cat">Systems · Core Java</span>
-                <span>OOP</span>
-              </div>
+              <div class="proj-meta"><span class="proj-cat">Systems · Core Java</span><span>OOP</span></div>
               <h3 class="proj-title">Java Console Applications</h3>
               <p class="proj-desc">Rock-Paper-Scissors engine and Pension / Income Tax Calculator built in Java — focusing on clean OOP design patterns, modular control flow, and strict input validation.</p>
             </div>
             <div>
               <div class="chip-row proj-chips">
-                <span class="chip">Java</span>
-                <span class="chip">OOP</span>
-                <span class="chip">Design Patterns</span>
-                <span class="chip">Validation</span>
+                <span class="chip">Java</span><span class="chip">OOP</span><span class="chip">Design Patterns</span><span class="chip">Validation</span>
               </div>
               <div class="proj-actions">
                 <a href="https://github.com/DNileshChoudhary" target="_blank" rel="noopener noreferrer" class="btn-sm" data-cursor="CODE ↗">GitHub ↗</a>
@@ -2125,88 +1807,97 @@
     </section>
 
     <!-- ========================================================================
-         05. SKILLS MATRIX
+         05. INTERACTIVE CROSS-REFERENCED SKILLS MATRIX
          ======================================================================== -->
     <section id="skills">
       <div class="wrap">
-        <div class="sec-tag">05 <span>//</span> Arsenal</div>
+        <div class="sec-tag">05 <span>//</span> Arsenal &amp; Proof</div>
         <h2 class="sec-title">Technical <em>Stack.</em></h2>
+        <p class="sec-lead">Click any technology below to inspect where it was engineered into production.</p>
 
-        <div class="skills-grid">
+        <div class="skills-grid" id="skillsMatrix">
           <div class="card skill-tile reveal">
             <div class="skill-head"><h3>Languages</h3><span>04</span></div>
             <div class="chip-row">
-              <span class="chip">Java</span>
-              <span class="chip">Python</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">TypeScript</span>
+              <button class="skill-btn selected" data-skill="TypeScript">TypeScript</button>
+              <button class="skill-btn" data-skill="Python">Python</button>
+              <button class="skill-btn" data-skill="Java">Java</button>
+              <button class="skill-btn" data-skill="JavaScript">JavaScript</button>
             </div>
           </div>
 
           <div class="card skill-tile reveal">
             <div class="skill-head"><h3>Web &amp; Backend</h3><span>09</span></div>
             <div class="chip-row">
-              <span class="chip">React.js</span>
-              <span class="chip">Next.js</span>
-              <span class="chip">Tailwind CSS</span>
-              <span class="chip">Spring Boot</span>
-              <span class="chip">FastAPI</span>
-              <span class="chip">Flask</span>
-              <span class="chip">REST APIs</span>
-              <span class="chip">JWT &amp; OAuth</span>
-              <span class="chip">HTML / CSS</span>
+              <button class="skill-btn" data-skill="Next.js">Next.js</button>
+              <button class="skill-btn" data-skill="React.js">React.js</button>
+              <button class="skill-btn" data-skill="Spring Boot">Spring Boot</button>
+              <button class="skill-btn" data-skill="FastAPI">FastAPI</button>
+              <button class="skill-btn" data-skill="Flask">Flask</button>
+              <button class="skill-btn" data-skill="JWT &amp; OAuth">JWT &amp; OAuth</button>
+              <button class="skill-btn" data-skill="Tailwind CSS">Tailwind CSS</button>
+              <button class="skill-btn" data-skill="REST APIs">REST APIs</button>
+              <button class="skill-btn" data-skill="HTML / CSS">HTML / CSS</button>
             </div>
           </div>
 
           <div class="card skill-tile reveal">
             <div class="skill-head"><h3>AI / ML &amp; Edge</h3><span>07</span></div>
             <div class="chip-row">
-              <span class="chip">scikit-learn</span>
-              <span class="chip">ONNX Runtime</span>
-              <span class="chip">Qualcomm AI Hub</span>
-              <span class="chip">Whisper (STT)</span>
-              <span class="chip">Sarvam AI</span>
-              <span class="chip">pandas</span>
-              <span class="chip">NumPy</span>
+              <button class="skill-btn" data-skill="ONNX Runtime">ONNX Runtime</button>
+              <button class="skill-btn" data-skill="Qualcomm AI Hub">Qualcomm AI Hub</button>
+              <button class="skill-btn" data-skill="Whisper (STT)">Whisper (STT)</button>
+              <button class="skill-btn" data-skill="Sarvam AI">Sarvam AI</button>
+              <button class="skill-btn" data-skill="scikit-learn">scikit-learn</button>
+              <button class="skill-btn" data-skill="pandas">pandas</button>
+              <button class="skill-btn" data-skill="NumPy">NumPy</button>
             </div>
           </div>
 
           <div class="card skill-tile reveal">
             <div class="skill-head"><h3>Databases</h3><span>02</span></div>
             <div class="chip-row">
-              <span class="chip">MySQL</span>
-              <span class="chip">SQLite</span>
+              <button class="skill-btn" data-skill="MySQL">MySQL</button>
+              <button class="skill-btn" data-skill="SQLite">SQLite</button>
             </div>
           </div>
 
           <div class="card skill-tile reveal">
             <div class="skill-head"><h3>Tools</h3><span>05</span></div>
             <div class="chip-row">
-              <span class="chip">Git &amp; GitHub</span>
-              <span class="chip">IntelliJ IDEA</span>
-              <span class="chip">VS Code</span>
-              <span class="chip">Cursor</span>
-              <span class="chip">Chrome MV3</span>
+              <button class="skill-btn" data-skill="Chrome MV3">Chrome MV3</button>
+              <button class="skill-btn" data-skill="Git &amp; GitHub">Git &amp; GitHub</button>
+              <button class="skill-btn" data-skill="IntelliJ IDEA">IntelliJ IDEA</button>
+              <button class="skill-btn" data-skill="VS Code">VS Code</button>
+              <button class="skill-btn" data-skill="Cursor">Cursor</button>
             </div>
           </div>
 
           <div class="card skill-tile reveal">
-            <div class="skill-head"><h3>Core Concepts</h3><span>06</span></div>
+            <div class="skill-head"><h3>Core CS</h3><span>06</span></div>
             <div class="chip-row">
-              <span class="chip">DSA</span>
-              <span class="chip">OOP</span>
-              <span class="chip">ML Fundamentals</span>
-              <span class="chip">On-Device AI</span>
-              <span class="chip">Computer Networks</span>
-              <span class="chip">Operating Systems</span>
+              <button class="skill-btn" data-skill="DSA">DSA</button>
+              <button class="skill-btn" data-skill="OOP">OOP</button>
+              <button class="skill-btn" data-skill="On-Device AI">On-Device AI</button>
+              <button class="skill-btn" data-skill="ML Fundamentals">ML Fundamentals</button>
+              <button class="skill-btn" data-skill="Computer Networks">Computer Networks</button>
+              <button class="skill-btn" data-skill="Operating Systems">Operating Systems</button>
             </div>
           </div>
+        </div>
+
+        <div class="card skill-proof-bar reveal" id="skillProofBar">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); text-transform: uppercase; letter-spacing: 0.08em;">Verified Usage · <span id="spName">TypeScript</span></span>
+            <p id="spDesc" style="color: var(--ink); font-size: 0.94rem; margin-top: 4px;">Shipped in BuildIT (HMAC-SHA256 attestation &amp; Lab IDE) and Avani (React PWA frontend).</p>
+          </div>
+          <a href="#experience" id="spLink" class="btn-sm">Jump to Work ↓</a>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         06. CODING PROFILES & CERTIFICATIONS
+         06. CODING PROFILES (SVG DONUT) & CERTIFICATIONS
          ======================================================================== -->
     <section id="coding">
       <div class="wrap">
@@ -2215,44 +1906,58 @@
 
         <div class="cp-layout">
           <div class="card cp-list-card reveal">
-            <a href="https://leetcode.com/u/nilesh_choudhary/" target="_blank" rel="noopener noreferrer" class="cp-row" data-cursor="OPEN ↗">
-              <span class="cp-plat">LeetCode</span>
-              <div class="cp-track"><div class="cp-fill" style="width: 94%;"></div></div>
+            <a href="https://leetcode.com/u/nilesh_choudhary/" target="_blank" rel="noopener noreferrer" class="cp-row" data-plat="lc" data-cursor="OPEN ↗">
+              <span class="cp-plat"><span class="cp-swatch" style="background:#d4ff3f;"></span>LeetCode</span>
+              <div class="cp-track"><div class="cp-fill" style="width: 94%; background:#d4ff3f;"></div></div>
               <span class="cp-count">300+</span>
             </a>
-            <a href="https://www.geeksforgeeks.org/user/nilesh_choudhary/" target="_blank" rel="noopener noreferrer" class="cp-row" data-cursor="OPEN ↗">
-              <span class="cp-plat">GeeksforGeeks</span>
-              <div class="cp-track"><div class="cp-fill" style="width: 94%;"></div></div>
+            <a href="https://www.geeksforgeeks.org/user/nilesh_choudhary/" target="_blank" rel="noopener noreferrer" class="cp-row" data-plat="gfg" data-cursor="OPEN ↗">
+              <span class="cp-plat"><span class="cp-swatch" style="background:#34d399;"></span>GeeksforGeeks</span>
+              <div class="cp-track"><div class="cp-fill" style="width: 94%; background:#34d399;"></div></div>
               <span class="cp-count">300+</span>
             </a>
-            <a href="https://www.codechef.com/users/d_nilesh" target="_blank" rel="noopener noreferrer" class="cp-row" data-cursor="OPEN ↗">
-              <span class="cp-plat">CodeChef</span>
-              <div class="cp-track"><div class="cp-fill" style="width: 34%;"></div></div>
+            <a href="https://www.codechef.com/users/d_nilesh" target="_blank" rel="noopener noreferrer" class="cp-row" data-plat="cc" data-cursor="OPEN ↗">
+              <span class="cp-plat"><span class="cp-swatch" style="background:#7dd3fc;"></span>CodeChef</span>
+              <div class="cp-track"><div class="cp-fill" style="width: 34%; background:#7dd3fc;"></div></div>
               <span class="cp-count">59</span>
             </a>
-            <a href="https://www.hackerrank.com/profile/choudharynilesh5" target="_blank" rel="noopener noreferrer" class="cp-row" data-cursor="OPEN ↗">
-              <span class="cp-plat">HackerRank</span>
-              <div class="cp-track"><div class="cp-fill" style="width: 18%;"></div></div>
+            <a href="https://www.hackerrank.com/profile/choudharynilesh5" target="_blank" rel="noopener noreferrer" class="cp-row" data-plat="hr" data-cursor="OPEN ↗">
+              <span class="cp-plat"><span class="cp-swatch" style="background:#a78bfa;"></span>HackerRank</span>
+              <div class="cp-track"><div class="cp-fill" style="width: 18%; background:#a78bfa;"></div></div>
               <span class="cp-count">20+</span>
             </a>
-            <a href="https://codeforces.com/profile/choudharynilesh60309" target="_blank" rel="noopener noreferrer" class="cp-row" data-cursor="OPEN ↗">
-              <span class="cp-plat">Codeforces</span>
-              <div class="cp-track"><div class="cp-fill" style="width: 10%;"></div></div>
+            <a href="https://codeforces.com/profile/choudharynilesh60309" target="_blank" rel="noopener noreferrer" class="cp-row" data-plat="cf" data-cursor="OPEN ↗">
+              <span class="cp-plat"><span class="cp-swatch" style="background:#fbbf24;"></span>Codeforces</span>
+              <div class="cp-track"><div class="cp-fill" style="width: 10%; background:#fbbf24;"></div></div>
               <span class="cp-count">6</span>
             </a>
           </div>
 
-          <div class="card cp-summary-card reveal">
-            <div>
-              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.1em;">Aggregate Solved</div>
-              <div style="font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 12px 0;">685+</div>
-              <p style="color: var(--ink-2); font-size: 0.94rem;">Consistent practice across dynamic programming, graphs, trees, greedy algorithms, and Java/Python implementations.</p>
+          <div class="card cp-donut-card reveal">
+            <div class="donut-wrap">
+              <svg width="176" height="176" viewBox="0 0 176 176" aria-label="Problem distribution chart">
+                <circle cx="88" cy="88" r="68" fill="none" stroke="var(--hairline)" stroke-width="12" />
+                <!-- Circumference = 427.26 -->
+                <circle class="donut-seg" data-plat="lc" cx="88" cy="88" r="68" fill="none" stroke="#d4ff3f" stroke-width="12" stroke-dasharray="187 427.26" stroke-dashoffset="0" transform="rotate(-90 88 88)" />
+                <circle class="donut-seg" data-plat="gfg" cx="88" cy="88" r="68" fill="none" stroke="#34d399" stroke-width="12" stroke-dasharray="187 427.26" stroke-dashoffset="-187" transform="rotate(-90 88 88)" />
+                <circle class="donut-seg" data-plat="cc" cx="88" cy="88" r="68" fill="none" stroke="#7dd3fc" stroke-width="12" stroke-dasharray="36.8 427.26" stroke-dashoffset="-374" transform="rotate(-90 88 88)" />
+                <circle class="donut-seg" data-plat="hr" cx="88" cy="88" r="68" fill="none" stroke="#a78bfa" stroke-width="12" stroke-dasharray="12.5 427.26" stroke-dashoffset="-410.8" transform="rotate(-90 88 88)" />
+                <circle class="donut-seg" data-plat="cf" cx="88" cy="88" r="68" fill="none" stroke="#fbbf24" stroke-width="12" stroke-dasharray="4 427.26" stroke-dashoffset="-423.3" transform="rotate(-90 88 88)" />
+              </svg>
+              <div class="donut-center">
+                <div style="font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; line-height: 1;" id="donutNum">685+</div>
+                <div style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-3); margin-top: 4px;" id="donutLbl">TOTAL SOLVED</div>
+              </div>
             </div>
-            <div class="chip-row" style="margin-top: 22px;">
-              <span class="chip">Trees &amp; Graphs</span>
-              <span class="chip">DP</span>
-              <span class="chip">Binary Search</span>
-              <span class="chip">Java / Python</span>
+
+            <div style="flex: 1; min-width: 190px;">
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Algorithmic Depth</div>
+              <p style="color: var(--ink-2); font-size: 0.92rem; line-height: 1.65; margin-bottom: 16px;">Consistent problem solving in trees, graphs, dynamic programming, and sliding-window optimization in Java &amp; Python.</p>
+              <div class="chip-row">
+                <span class="chip">Trees &amp; Graphs</span>
+                <span class="chip">DP</span>
+                <span class="chip">Java / Python</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2352,7 +2057,7 @@
     <div class="cmd-box">
       <div class="cmd-head">
         <span style="font-family: var(--font-mono); color: var(--ice);">⌘</span>
-        <input type="text" class="cmd-input" id="cmdInput" placeholder="Navigate, copy contact, or switch theme..." autocomplete="off" />
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Navigate, copy contact, or toggle theme/SFX..." autocomplete="off" />
         <span class="kbd">ESC</span>
       </div>
       <div class="cmd-list" id="cmdList"></div>
@@ -2380,17 +2085,39 @@
   <script>
     (() => {
       'use strict';
-
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* --------------------------------------------------------------------
-         1. PRELOADER CURTAIN
+         1. TACTILE WEB AUDIO SFX ENGINE (MUTED BY DEFAULT)
          -------------------------------------------------------------------- */
-      const preloader = document.getElementById('preloader');
-      window.addEventListener('load', () => {
-        setTimeout(() => preloader.classList.add('done'), reduced ? 0 : 480);
+      let sfxEnabled = false;
+      let audioCtx = null;
+      const sfxToggle = document.getElementById('sfxToggle');
+
+      function ping(freq = 640, dur = 0.032, type = 'sine', vol = 0.04) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      sfxToggle.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        sfxToggle.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        sfxToggle.classList.toggle('on', sfxEnabled);
+        if (sfxEnabled) ping(820, 0.045, 'triangle', 0.05);
       });
-      setTimeout(() => preloader.classList.add('done'), 1400);
 
       /* --------------------------------------------------------------------
          2. LIVE HYDERABAD IST CLOCK
@@ -2398,8 +2125,7 @@
       const clockEl = document.getElementById('hydClock');
       function updateClock() {
         try {
-          const now = new Date();
-          const time = now.toLocaleTimeString('en-IN', {
+          const time = new Date().toLocaleTimeString('en-IN', {
             timeZone: 'Asia/Kolkata',
             hour12: false,
             hour: '2-digit',
@@ -2415,11 +2141,10 @@
       setInterval(updateClock, 1000);
 
       /* --------------------------------------------------------------------
-         3. WEBGL GLSL SILK / AURORA SHADER CANVAS (WITH 2D FALLBACK)
+         3. WEBGL GLSL SILK / AURORA SHADER CANVAS
          -------------------------------------------------------------------- */
       const canvas = document.getElementById('shader-bg');
       const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
-
       window.addEventListener('mousemove', (e) => {
         mouse.tx = e.clientX / Math.max(1, window.innerWidth);
         mouse.ty = 1.0 - e.clientY / Math.max(1, window.innerHeight);
@@ -2430,10 +2155,7 @@
         const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
         if (!gl) return;
 
-        const vsSrc = `
-          attribute vec2 a_pos;
-          void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-        `;
+        const vsSrc = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
         const fsSrc = `
           precision mediump float;
           uniform vec2 u_res;
@@ -2441,29 +2163,18 @@
           uniform vec2 u_mouse;
           uniform float u_light;
 
-          float hash(vec2 p) {
-            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-          }
-
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
           float noise(vec2 p) {
-            vec2 i = floor(p);
-            vec2 f = fract(p);
-            vec2 u = f * f * (3.0 - 2.0 * f);
+            vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
             return mix(
-              mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
               u.y
             );
           }
-
           float fbm(vec2 p) {
-            float v = 0.0;
-            float a = 0.5;
-            for (int i = 0; i < 4; i++) {
-              v += a * noise(p);
-              p *= 2.05;
-              a *= 0.5;
-            }
+            float v = 0.0, a = 0.5;
+            for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.05; a *= 0.5; }
             return v;
           }
 
@@ -2471,38 +2182,28 @@
             vec2 uv = gl_FragCoord.xy / u_res.xy;
             vec2 p = uv * 2.2 - 1.1;
             p.x *= u_res.x / max(1.0, u_res.y);
-
             vec2 m = (u_mouse - 0.5) * 0.65;
             float t = u_time * 0.14;
 
             vec2 q = vec2(fbm(p + t + m), fbm(p + vec2(5.2, 1.3) - t * 0.7));
             float f = fbm(p + 1.8 * q);
-
             float ribbon = smoothstep(0.28, 0.85, f);
-            float mouseGlow = exp(-3.5 * length(uv - u_mouse));
+            float mouseGlow = exp(-3.6 * length(uv - u_mouse));
 
-            vec3 darkBase = vec3(0.027, 0.027, 0.035);
-            vec3 darkA = vec3(0.04, 0.14, 0.24);
-            vec3 darkB = vec3(0.14, 0.19, 0.06);
-            vec3 darkCol = mix(darkBase, darkA, ribbon * 0.55);
-            darkCol += darkB * mouseGlow * 0.35;
+            vec3 darkCol = mix(vec3(0.024, 0.024, 0.032), vec3(0.035, 0.125, 0.22), ribbon * 0.55);
+            darkCol += vec3(0.13, 0.18, 0.05) * mouseGlow * 0.34;
 
-            vec3 lightBase = vec3(0.953, 0.945, 0.925);
-            vec3 lightA = vec3(0.84, 0.89, 0.93);
-            vec3 lightCol = mix(lightBase, lightA, ribbon * 0.45 + mouseGlow * 0.12);
-
-            vec3 col = mix(darkCol, lightCol, u_light);
-            gl_FragColor = vec4(col, 1.0);
+            vec3 lightCol = mix(vec3(0.953, 0.945, 0.925), vec3(0.84, 0.89, 0.93), ribbon * 0.42 + mouseGlow * 0.12);
+            gl_FragColor = vec4(mix(darkCol, lightCol, u_light), 1.0);
           }
         `;
 
-        function compile(type, src) {
+        const compile = (type, src) => {
           const s = gl.createShader(type);
           gl.shaderSource(s, src);
           gl.compileShader(s);
           return s;
-        }
-
+        };
         const prog = gl.createProgram();
         gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
         gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
@@ -2547,7 +2248,7 @@
       initShader();
 
       /* --------------------------------------------------------------------
-         4. CUSTOM CURSOR + MAGNETIC BUTTONS + CARD SPOTLIGHT
+         4. CUSTOM CURSOR, MAGNETIC BUTTONS & CARD SPOTLIGHT
          -------------------------------------------------------------------- */
       const cDot = document.getElementById('cDot');
       const cRing = document.getElementById('cRing');
@@ -2555,49 +2256,37 @@
 
       if (!reduced && window.matchMedia('(pointer: fine)').matches) {
         window.addEventListener('mousemove', (e) => {
-          cx = e.clientX;
-          cy = e.clientY;
-          cDot.style.opacity = '1';
-          cRing.style.opacity = '1';
-          cDot.style.left = `${cx}px`;
-          cDot.style.top = `${cy}px`;
+          cx = e.clientX; cy = e.clientY;
+          cDot.style.opacity = '1'; cRing.style.opacity = '1';
+          cDot.style.left = `${cx}px`; cDot.style.top = `${cy}px`;
         }, { passive: true });
 
-        function loopCursor() {
-          rx += (cx - rx) * 0.16;
-          ry += (cy - ry) * 0.16;
-          cRing.style.left = `${rx}px`;
-          cRing.style.top = `${ry}px`;
+        (function loopCursor() {
+          rx += (cx - rx) * 0.17; ry += (cy - ry) * 0.17;
+          cRing.style.left = `${rx}px`; cRing.style.top = `${ry}px`;
           requestAnimationFrame(loopCursor);
-        }
-        loopCursor();
+        })();
 
-        document.querySelectorAll('[data-cursor], a, button').forEach((el) => {
-          el.addEventListener('mouseenter', () => {
-            const label = el.getAttribute('data-cursor');
-            if (label) {
-              cRing.textContent = label;
-              cRing.classList.add('active-label');
-            } else {
-              cRing.classList.add('hover-link');
-            }
-          });
-          el.addEventListener('mouseleave', () => {
-            cRing.textContent = '';
-            cRing.classList.remove('active-label', 'hover-link');
-          });
+        document.addEventListener('mouseover', (e) => {
+          const t = e.target.closest('[data-cursor], a, button');
+          if (!t) return;
+          const lbl = t.getAttribute('data-cursor');
+          if (lbl) { cRing.textContent = lbl; cRing.classList.add('active-label'); }
+          else { cRing.classList.add('hover-link'); }
+        });
+        document.addEventListener('mouseout', (e) => {
+          const t = e.target.closest('[data-cursor], a, button');
+          if (!t) return;
+          cRing.textContent = '';
+          cRing.classList.remove('active-label', 'hover-link');
         });
 
         document.querySelectorAll('.mag-btn').forEach((btn) => {
           btn.addEventListener('mousemove', (e) => {
             const r = btn.getBoundingClientRect();
-            const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-            const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-            btn.style.transform = `translate(${dx}px, ${dy}px)`;
+            btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.22}px, ${(e.clientY - (r.top + r.height / 2)) * 0.22}px)`;
           });
-          btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0)';
-          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0, 0)'; });
         });
       }
 
@@ -2610,95 +2299,73 @@
       });
 
       /* --------------------------------------------------------------------
-         5. SCROLL PROGRESS, NAV SPY & REVEAL
+         5. SCROLL PROGRESS, NAV SPY, CHAPTER RAIL & REVEAL
          -------------------------------------------------------------------- */
       const scrollLine = document.getElementById('scrollLine');
       const navLinks = document.querySelectorAll('.nav-center a');
+      const railDots = document.querySelectorAll('.rail-dot');
       const sections = document.querySelectorAll('main section[id]');
 
       function onScroll() {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         scrollLine.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-
-        let active = '';
-        sections.forEach((s) => {
-          if (window.scrollY >= s.offsetTop - 170) active = s.id;
-        });
+        let active = 'top';
+        sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 170) active = s.id; });
         navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${active}`));
+        railDots.forEach((d) => d.classList.toggle('active', d.dataset.sec === active));
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            revObs.unobserve(e.target);
-          }
+          if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
         });
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
 
       /* --------------------------------------------------------------------
-         6. LIVE ENGINEERING LAB: TAB 1 (REAL SHA-256), TAB 2 (AVANI), TAB 3 (NPU)
+         6. LIVE ENGINEERING LAB
          -------------------------------------------------------------------- */
-      const labTabs = document.querySelectorAll('.lab-tab');
-      const labPanes = document.querySelectorAll('.lab-pane');
-      let activeLab = 'hmac';
-
-      labTabs.forEach((t) => {
+      document.querySelectorAll('.lab-tab').forEach((t) => {
         t.addEventListener('click', () => {
-          labTabs.forEach((x) => x.classList.remove('active'));
-          labPanes.forEach((p) => p.classList.remove('active'));
+          ping(720, 0.03);
+          document.querySelectorAll('.lab-tab').forEach((x) => x.classList.remove('active'));
+          document.querySelectorAll('.lab-pane').forEach((p) => p.classList.remove('active'));
           t.classList.add('active');
-          activeLab = t.dataset.lab;
-          document.getElementById(`pane-${activeLab}`).classList.add('active');
+          document.getElementById(`pane-${t.dataset.lab}`).classList.add('active');
         });
       });
 
-      // Pure-JS SHA-256 so attestation works identically on https:// AND file://
       function sha256Hex(ascii) {
         const rightRotate = (val, amt) => (val >>> amt) | (val << (32 - amt));
-        const mathPow = Math.pow;
-        const maxWord = mathPow(2, 32);
-        let result = '';
-        const words = [];
-        const asciiBitLength = ascii.length * 8;
-        const hash = [];
-        const k = [];
-        let primeCounter = 0;
-        const isComposite = {};
-
-        for (let candidate = 2; primeCounter < 64; candidate++) {
-          if (!isComposite[candidate]) {
-            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        const mathPow = Math.pow, maxWord = mathPow(2, 32), words = [], hash = [], k = [], isComp = {};
+        let result = '', prime = 0;
+        for (let c = 2; prime < 64; c++) {
+          if (!isComp[c]) {
+            for (let i = 0; i < 313; i += c) isComp[i] = c;
+            hash[prime] = (mathPow(c, 0.5) * maxWord) | 0;
+            k[prime++] = (mathPow(c, 1 / 3) * maxWord) | 0;
           }
         }
+        const bitLen = ascii.length * 8;
         ascii += '\x80';
         while ((ascii.length % 64) - 56) ascii += '\x00';
-        for (let i = 0; i < ascii.length; i++) {
-          const j = ascii.charCodeAt(i);
-          words[i >> 2] |= j << (((3 - i) % 4) * 8);
-        }
-        words[words.length] = (asciiBitLength / maxWord) | 0;
-        words[words.length] = asciiBitLength;
-
+        for (let i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << (((3 - i) % 4) * 8);
+        words[words.length] = (bitLen / maxWord) | 0;
+        words[words.length] = bitLen;
         for (let j = 0; j < words.length;) {
-          const w = words.slice(j, (j += 16));
-          const oldHash = hash.slice(0);
+          const w = words.slice(j, (j += 16)), old = hash.slice(0);
           for (let i = 0; i < 64; i++) {
-            const w15 = w[i - 15], w2 = w[i - 2];
-            const a = hash[0], e = hash[4];
-            const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+            const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+            const t1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
               (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash.unshift((temp1 + temp2) | 0);
-            hash[4] = (hash[4] + temp1) | 0;
+            const t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((t1 + t2) | 0);
+            hash[4] = (hash[4] + t1) | 0;
             hash.pop();
           }
-          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
         }
         for (let i = 0; i < 8; i++) {
           for (let j = 3; j + 1; j--) {
@@ -2710,64 +2377,70 @@
       }
 
       const hmacOut = document.getElementById('hmacOut');
-      const runHmacBtn = document.getElementById('runHmacBtn');
-      function runChallenge() {
+      let lastNonce = '';
+      let lastDigest = '';
+
+      function runValidChallenge() {
+        ping(880, 0.04, 'triangle');
         const t0 = performance.now();
-        const nonce = Math.random().toString(16).slice(2, 10).toUpperCase();
-        const payload = `exam_id=CS402&nonce=${nonce}&ts=${Date.now()}&mv3=shieldit`;
-        const digest = sha256Hex(payload);
+        lastNonce = Math.random().toString(16).slice(2, 10).toUpperCase();
+        lastDigest = sha256Hex(`exam_id=CS402&nonce=${lastNonce}&ts=${Date.now()}&mv3=shieldit`);
         const dt = Math.max(0.2, performance.now() - t0).toFixed(2);
         hmacOut.innerHTML = `
-          <div><span class="mono-accent">challenge_nonce</span>: ${nonce}</div>
-          <div><span class="mono-accent">sha256_attestation</span>: ${digest.slice(0, 36)}...</div>
-          <div><span class="mono-ok">✓ VERIFIED (${dt} ms)</span> · anti-replay &amp; cross-exam valid</div>
+          <div><span class="mono-accent">challenge_nonce</span>: ${lastNonce}</div>
+          <div><span class="mono-accent">sha256_digest</span>: ${lastDigest.slice(0, 32)}...</div>
+          <div><span class="mono-ok">✓ 200 ATTESTED (${dt} ms)</span> · fresh nonce &amp; exam match</div>
         `;
       }
-      runHmacBtn.addEventListener('click', runChallenge);
-      runChallenge();
 
-      // Tab 2: Avani Leaf Health Heuristic
+      document.getElementById('runHmacBtn').addEventListener('click', runValidChallenge);
+      document.getElementById('replayHmacBtn').addEventListener('click', () => {
+        ping(220, 0.07, 'sawtooth', 0.03);
+        hmacOut.innerHTML = `
+          <div><span class="mono-accent">replayed_nonce</span>: ${lastNonce || '8F3A19C0'} (seen_in_cache=true)</div>
+          <div><span class="mono-accent">sha256_digest</span>: ${(lastDigest || 'e3b0c44298fc1c149afbf4c8996fb924').slice(0, 32)}...</div>
+          <div><span class="mono-err">✕ 403 REJECTED</span> · anti-replay guard blocked spoofed request</div>
+        `;
+      });
+      runValidChallenge();
+
+      // Avani Gauge
       const rChl = document.getElementById('rChl');
       const rYel = document.getElementById('rYel');
       const rNec = document.getElementById('rNec');
+      const avaniRing = document.getElementById('avaniRing');
 
       function updateAvani() {
-        const chl = Number(rChl.value);
-        const yel = Number(rYel.value);
-        const nec = Number(rNec.value);
+        const chl = Number(rChl.value), yel = Number(rYel.value), nec = Number(rNec.value);
         document.getElementById('vChl').textContent = `${chl}%`;
         document.getElementById('vYel').textContent = `${yel}%`;
         document.getElementById('vNec').textContent = `${nec}%`;
 
         const total = Math.max(1, chl + yel + nec);
-        const raw = ((chl * 1.0 - yel * 0.45 - nec * 1.25) / total) * 100;
-        const score = Math.max(0, Math.min(100, Math.round(raw)));
+        const score = Math.max(0, Math.min(100, Math.round(((chl - yel * 0.45 - nec * 1.25) / total) * 100)));
         const scoreEl = document.getElementById('avaniScore');
         const stateEl = document.getElementById('avaniState');
         scoreEl.textContent = score;
 
-        if (score >= 70) {
-          scoreEl.style.color = 'var(--emerald)';
-          stateEl.textContent = 'HEALTHY FOLIAGE';
-        } else if (score >= 40) {
-          scoreEl.style.color = 'var(--amber)';
-          stateEl.textContent = 'MODERATE CHLOROSIS RISK';
-        } else {
-          scoreEl.style.color = '#fb7185';
-          stateEl.textContent = 'CRITICAL LESION ALERT';
-        }
+        const circ = 150.8;
+        avaniRing.style.strokeDashoffset = (circ - (score / 100) * circ).toFixed(1);
+
+        const col = score >= 70 ? 'var(--emerald)' : score >= 40 ? 'var(--amber)' : 'var(--rose)';
+        avaniRing.style.stroke = col;
+        scoreEl.style.color = col;
+        stateEl.textContent = score >= 70 ? 'HEALTHY FOLIAGE' : score >= 40 ? 'MODERATE CHLOROSIS RISK' : 'CRITICAL LESION ALERT';
       }
       [rChl, rYel, rNec].forEach((r) => r.addEventListener('input', updateAvani));
       updateAvani();
 
-      // Tab 3: EchoTranslate NPU Waveform
+      // EchoTranslate Theme-Aware Wave Canvas
       const npuCanvas = document.getElementById('npuWave');
       const npuCtx = npuCanvas.getContext('2d');
-      let npuPair = 'hi↔en';
-      let phase = 0;
+      let npuPair = 'hi↔en', phase = 0;
 
       document.querySelectorAll('.lang-pill').forEach((p) => {
         p.addEventListener('click', () => {
+          ping(660, 0.03);
           document.querySelectorAll('.lang-pill').forEach((x) => x.classList.remove('active'));
           p.classList.add('active');
           npuPair = p.dataset.pair;
@@ -2777,36 +2450,114 @@
       });
 
       function drawNpuWave() {
-        if (!npuCanvas) return;
         const w = (npuCanvas.width = npuCanvas.clientWidth || 340);
         const h = (npuCanvas.height = 108);
         npuCtx.clearRect(0, 0, w, h);
-
-        const bars = 42;
-        const gap = w / bars;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const c1 = isLight ? '#101115' : '#d4ff3f';
+        const c2 = isLight ? '#0369a1' : '#7dd3fc';
+        const bars = 42, gap = w / bars;
         const freq = npuPair === 'hi↔en' ? 0.28 : npuPair === 'te↔en' ? 0.36 : 0.22;
 
         for (let i = 0; i < bars; i++) {
           const amp = (Math.sin(i * freq + phase) * 0.5 + 0.5) * (Math.cos(i * 0.14 - phase * 0.6) * 0.4 + 0.6);
           const bh = Math.max(6, amp * (h * 0.68));
-          const x = i * gap + gap * 0.25;
-          const y = (h - bh) / 2;
-          npuCtx.fillStyle = i % 3 === 0 ? '#d4ff3f' : '#7dd3fc';
-          npuCtx.fillRect(x, y, Math.max(2, gap * 0.45), bh);
+          npuCtx.fillStyle = i % 3 === 0 ? c1 : c2;
+          npuCtx.fillRect(i * gap + gap * 0.25, (h - bh) / 2, Math.max(2, gap * 0.45), bh);
         }
-        if (!reduced) {
-          phase += 0.08;
-          requestAnimationFrame(drawNpuWave);
-        }
+        if (!reduced) { phase += 0.08; requestAnimationFrame(drawNpuWave); }
       }
       drawNpuWave();
 
       /* --------------------------------------------------------------------
-         7. PROJECTS FILTER + GRID/INDEX SWITCH + SPEC MODAL
+         7. INTERACTIVE SKILL PROOF MATRIX
+         -------------------------------------------------------------------- */
+      const skillProofs = {
+        'TypeScript': ['BuildIT (HMAC-SHA256 attestation & Lab IDE) and Avani (React PWA frontend).', '#experience'],
+        'Python': ['Avani (FastAPI + ONNX), EchoTranslate (Whisper QNN + Sarvam AI), and Grade Predictor (Flask).', '#hackathons'],
+        'Java': ['STMS backend (Spring Boot + JWT/OAuth), NPTEL Java & DSA certs, and Java Console Apps.', '#projects'],
+        'JavaScript': ['ShieldIt Chrome MV3 extension, React STMS frontend, and interactive web tooling.', '#experience'],
+        'Next.js': ['BuildIT College Exam Portal — HMAC-SHA256 onboarding verification & RBAC route security.', '#experience'],
+        'React.js': ['Smart Task Management System (STMS) and Avani PWA diagnostic interface.', '#projects'],
+        'Spring Boot': ['STMS backend REST API with Spring Security, JWT, and Google OAuth 2.0.', '#projects'],
+        'FastAPI': ['Avani crop diagnostic backend streaming ONNX inference and gTTS audio responses.', '#hackathons'],
+        'Flask': ['Grade Predictor REST API serving scikit-learn grade forecasts.', '#projects'],
+        'JWT &amp; OAuth': ['STMS stateless authentication and Google OAuth single sign-on.', '#projects'],
+        'Tailwind CSS': ['Avani multilingual PWA UI and modern responsive layouts.', '#hackathons'],
+        'REST APIs': ['Production APIs across BuildIT, STMS, Avani, and Grade Predictor.', '#projects'],
+        'HTML / CSS': ['Frontend architecture across STMS, Avani, and custom web applications.', '#projects'],
+        'ONNX Runtime': ['Avani MobileNetV2 38-class crop disease inference engine.', '#hackathons'],
+        'Qualcomm AI Hub': ['EchoTranslate on-device Whisper compilation for Snapdragon X Elite Hexagon NPU.', '#hackathons'],
+        'Whisper (STT)': ['EchoTranslate real-time on-device multilingual speech recognition via QNN.', '#hackathons'],
+        'Sarvam AI': ['EchoTranslate Indic translation and Bulbul voice-preserving TTS.', '#hackathons'],
+        'scikit-learn': ['Grade Predictor supervised training, validation, and inference pipeline.', '#projects'],
+        'pandas': ['Grade Predictor dataset cleaning and feature engineering.', '#projects'],
+        'NumPy': ['Avani HSV pixel-ratio Leaf Health scoring and Grade Predictor preprocessing.', '#hackathons'],
+        'MySQL': ['STMS relational schema for users, tasks, schedules, and file attachments.', '#projects'],
+        'SQLite': ['Avani local scan history persistence and field diagnostic logs.', '#hackathons'],
+        'Chrome MV3': ['ShieldIt published on Chrome Web Store for exam lockdown & display checks.', '#experience'],
+        'Git &amp; GitHub': ['Version control, PR workflows, and open-source repositories across all builds.', '#projects'],
+        'IntelliJ IDEA': ['Primary Java & Spring Boot development environment for STMS and DSA.', '#projects'],
+        'VS Code': ['Primary full-stack TypeScript/Python editor.', '#experience'],
+        'Cursor': ['AI-assisted rapid iteration across Next.js, FastAPI, and hackathon builds.', '#hackathons'],
+        'DSA': ['685+ problems solved across LeetCode, GeeksforGeeks, CodeChef, HackerRank, and Codeforces.', '#coding'],
+        'OOP': ['Java Console Applications and modular Spring Boot service architecture.', '#projects'],
+        'On-Device AI': ['EchoTranslate Hexagon NPU inference and Avani ONNX Runtime edge deployment.', '#hackathons'],
+        'ML Fundamentals': ['Grade Predictor and Avani objective pixel-ratio heuristics.', '#projects'],
+        'Computer Networks': ['HMAC challenge-response anti-replay protocols and REST security.', '#experience'],
+        'Operating Systems': ['Core CS curriculum at IARE (9.29 GPA) and low-level process/NPU awareness.', '#education']
+      };
+
+      document.querySelectorAll('.skill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ping(760, 0.03);
+          document.querySelectorAll('.skill-btn').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const key = btn.dataset.skill;
+          const info = skillProofs[key] || ['Applied across full-stack and AI coursework.', '#projects'];
+          document.getElementById('spName').innerHTML = key;
+          document.getElementById('spDesc').textContent = info[0];
+          document.getElementById('spLink').setAttribute('href', info[1]);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         8. CODING DONUT INTERACTION
+         -------------------------------------------------------------------- */
+      const platMeta = {
+        lc: ['300+', 'LEETCODE'],
+        gfg: ['300+', 'GEEKSFORGEEKS'],
+        cc: ['59', 'CODECHEF'],
+        hr: ['20+', 'HACKERRANK'],
+        cf: ['6', 'CODEFORCES']
+      };
+      const donutNum = document.getElementById('donutNum');
+      const donutLbl = document.getElementById('donutLbl');
+
+      function setDonut(id) {
+        if (!id) {
+          donutNum.textContent = '685+';
+          donutLbl.textContent = 'TOTAL SOLVED';
+          document.querySelectorAll('.cp-row').forEach((r) => r.classList.remove('lit'));
+          return;
+        }
+        donutNum.textContent = platMeta[id][0];
+        donutLbl.textContent = platMeta[id][1];
+        document.querySelectorAll('.cp-row').forEach((r) => r.classList.toggle('lit', r.dataset.plat === id));
+      }
+
+      document.querySelectorAll('.donut-seg, .cp-row').forEach((el) => {
+        el.addEventListener('mouseenter', () => setDonut(el.dataset.plat));
+        el.addEventListener('mouseleave', () => setDonut(null));
+      });
+
+      /* --------------------------------------------------------------------
+         9. PROJECTS FILTER, VIEW SWITCH & SPEC MODAL
          -------------------------------------------------------------------- */
       const grid = document.getElementById('projectsGrid');
       document.querySelectorAll('.f-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
+          ping(640, 0.03);
           document.querySelectorAll('.f-pill').forEach((p) => p.classList.remove('active'));
           pill.classList.add('active');
           const cat = pill.dataset.filter;
@@ -2818,16 +2569,8 @@
 
       const gridViewBtn = document.getElementById('gridViewBtn');
       const listViewBtn = document.getElementById('listViewBtn');
-      gridViewBtn.addEventListener('click', () => {
-        grid.classList.remove('list-mode');
-        gridViewBtn.classList.add('active');
-        listViewBtn.classList.remove('active');
-      });
-      listViewBtn.addEventListener('click', () => {
-        grid.classList.add('list-mode');
-        listViewBtn.classList.add('active');
-        gridViewBtn.classList.remove('active');
-      });
+      gridViewBtn.addEventListener('click', () => { ping(700, 0.03); grid.classList.remove('list-mode'); gridViewBtn.classList.add('active'); listViewBtn.classList.remove('active'); });
+      listViewBtn.addEventListener('click', () => { ping(700, 0.03); grid.classList.add('list-mode'); listViewBtn.classList.add('active'); gridViewBtn.classList.remove('active'); });
 
       const specs = {
         stms: {
@@ -2840,10 +2583,7 @@
             'Admin analytics dashboard built with Chart.js for completion velocity and user metrics.',
             'Drag-and-drop prioritization, calendar sync, notifications, and MySQL file attachment metadata.'
           ],
-          links: [
-            { label: 'Live Demo ↗', href: 'https://stms-xi.vercel.app/' },
-            { label: 'GitHub ↗', href: 'https://github.com/DNileshChoudhary' }
-          ]
+          links: [{ label: 'Live Demo ↗', href: 'https://stms-xi.vercel.app/' }, { label: 'GitHub ↗', href: 'https://github.com/DNileshChoudhary' }]
         },
         grade: {
           cat: 'Machine Learning · Jan 2026',
@@ -2854,9 +2594,7 @@
             'Model training, hyperparameter tuning, and metric evaluation in scikit-learn.',
             'Lightweight Flask REST endpoint returning real-time predictions to the client UI.'
           ],
-          links: [
-            { label: 'GitHub Repository ↗', href: 'https://github.com/DNileshChoudhary/GradePredictor' }
-          ]
+          links: [{ label: 'GitHub Repository ↗', href: 'https://github.com/DNileshChoudhary/GradePredictor' }]
         },
         java: {
           cat: 'Core Java · OOP Systems',
@@ -2867,15 +2605,14 @@
             'Rock-Paper-Scissors game engine with clean state encapsulation.',
             'Resilient scanner input sanitization preventing runtime crashes on malformed entries.'
           ],
-          links: [
-            { label: 'GitHub Profile ↗', href: 'https://github.com/DNileshChoudhary' }
-          ]
+          links: [{ label: 'GitHub Profile ↗', href: 'https://github.com/DNileshChoudhary' }]
         }
       };
 
       const specOverlay = document.getElementById('specOverlay');
       document.querySelectorAll('.inspect-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          ping(780, 0.04);
           const s = specs[btn.dataset.spec];
           if (!s) return;
           document.getElementById('specCat').textContent = s.cat;
@@ -2883,19 +2620,16 @@
           document.getElementById('specDesc').textContent = s.desc;
           document.getElementById('specBullets').innerHTML = s.bullets.map((b) => `<li>${b}</li>`).join('');
           document.getElementById('specLinks').innerHTML = s.links
-            .map((l) => `<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn-sm">${l.label}</a>`)
-            .join('');
+            .map((l) => `<a href="${l.href}" target="_blank" rel="noopener noreferrer" class="btn-sm">${l.label}</a>`).join('');
           specOverlay.classList.add('open');
         });
       });
 
       document.getElementById('specClose').addEventListener('click', () => specOverlay.classList.remove('open'));
-      specOverlay.addEventListener('click', (e) => {
-        if (e.target === specOverlay) specOverlay.classList.remove('open');
-      });
+      specOverlay.addEventListener('click', (e) => { if (e.target === specOverlay) specOverlay.classList.remove('open'); });
 
       /* --------------------------------------------------------------------
-         8. THEME SWITCHER & MOBILE SHEET
+         10. THEME, MOBILE SHEET, CLIPBOARD & COMMAND PALETTE
          -------------------------------------------------------------------- */
       const themeToggle = document.getElementById('themeToggle');
       function applyTheme(t) {
@@ -2903,30 +2637,21 @@
         themeToggle.textContent = t === 'dark' ? '☾' : '☀';
         try { localStorage.setItem('nc-theme', t); } catch (_) {}
       }
-      try {
-        const saved = localStorage.getItem('nc-theme');
-        if (saved === 'light' || saved === 'dark') applyTheme(saved);
-      } catch (_) {}
-
+      try { const saved = localStorage.getItem('nc-theme'); if (saved === 'light' || saved === 'dark') applyTheme(saved); } catch (_) {}
       themeToggle.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        ping(560, 0.035);
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileSheet = document.getElementById('mobileSheet');
       mobileMenuBtn.addEventListener('click', () => mobileSheet.classList.toggle('open'));
-      mobileSheet.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => mobileSheet.classList.remove('open'));
-      });
+      mobileSheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileSheet.classList.remove('open')));
 
-      /* --------------------------------------------------------------------
-         9. OFFLINE-SAFE COPY + TOAST
-         -------------------------------------------------------------------- */
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
-
       window.copyValue = function (val, msg) {
+        ping(920, 0.04, 'triangle');
         const notify = () => {
           toastEl.textContent = msg;
           toastEl.classList.add('show');
@@ -2935,93 +2660,68 @@
         };
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(val).then(notify).catch(() => legacyCopy(val, notify));
-        } else {
-          legacyCopy(val, notify);
-        }
+        } else { legacyCopy(val, notify); }
       };
 
       function legacyCopy(val, done) {
         const ta = document.createElement('textarea');
-        ta.value = val;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
+        ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        done();
+        document.body.removeChild(ta); done();
       }
 
-      /* --------------------------------------------------------------------
-         10. COMMAND PALETTE (⌘K / CTRL+K)
-         -------------------------------------------------------------------- */
       const cmdOverlay = document.getElementById('cmdOverlay');
       const cmdInput = document.getElementById('cmdInput');
       const cmdList = document.getElementById('cmdList');
-      const cmdTrigger = document.getElementById('cmdTrigger');
-
       const actions = [
         { name: '01 · Identity & Metrics', hint: '#about', go: () => go('#about') },
         { name: '02 · Experience (BuildIT Exam Portal)', hint: '#experience', go: () => go('#experience') },
         { name: '03 · Hackathons (Avani & EchoTranslate)', hint: '#hackathons', go: () => go('#hackathons') },
         { name: '04 · Featured Projects', hint: '#projects', go: () => go('#projects') },
-        { name: '05 · Technical Stack', hint: '#skills', go: () => go('#skills') },
+        { name: '05 · Interactive Stack Proof', hint: '#skills', go: () => go('#skills') },
         { name: '06 · Coding Profiles & Certifications', hint: '#coding', go: () => go('#coding') },
         { name: '07 · Education Record', hint: '#education', go: () => go('#education') },
         { name: 'Copy Email (choudharynilesh60309@gmail.com)', hint: 'Copy', go: () => window.copyValue('choudharynilesh60309@gmail.com', 'Email copied!') },
         { name: 'Copy Phone (+91 9133793480)', hint: 'Copy', go: () => window.copyValue('+919133793480', 'Phone copied!') },
         { name: 'Switch Obsidian Dark / Swiss Paper Theme', hint: 'Theme', go: () => themeToggle.click() },
+        { name: 'Toggle Tactile Sound Effects (SFX)', hint: 'Audio', go: () => sfxToggle.click() },
         { name: 'Open GitHub Profile', hint: 'External ↗', go: () => window.open('https://github.com/DNileshChoudhary', '_blank', 'noopener') },
         { name: 'Open LinkedIn Profile', hint: 'External ↗', go: () => window.open('https://www.linkedin.com/in/nilesh-choudhary-343734248/', '_blank', 'noopener') },
         { name: 'Open STMS Live Demo', hint: 'External ↗', go: () => window.open('https://stms-xi.vercel.app/', '_blank', 'noopener') }
       ];
 
       let list = [...actions], sel = 0;
-
-      function go(hash) {
-        const target = document.querySelector(hash);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      }
+      function go(hash) { const t = document.querySelector(hash); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
 
       function renderCmd() {
         cmdList.innerHTML = list.map((item, i) => `
-          <div class="cmd-row ${i === sel ? 'sel' : ''}" data-i="${i}">
-            <span>${item.name}</span>
-            <span>${item.hint}</span>
-          </div>
+          <div class="cmd-row ${i === sel ? 'sel' : ''}" data-i="${i}"><span>${item.name}</span><span>${item.hint}</span></div>
         `).join('') || '<div class="cmd-row"><span>No matches found</span><span>—</span></div>';
-
         cmdList.querySelectorAll('.cmd-row[data-i]').forEach((row) => {
           row.addEventListener('click', () => execCmd(Number(row.dataset.i)));
         });
       }
 
       function execCmd(i) {
-        const item = list[i];
-        if (!item) return;
+        const item = list[i]; if (!item) return;
         cmdOverlay.classList.remove('open');
         item.go();
       }
 
       function openCmd() {
-        cmdOverlay.classList.add('open');
-        cmdInput.value = '';
-        list = [...actions];
-        sel = 0;
-        renderCmd();
+        ping(780, 0.035);
+        cmdOverlay.classList.add('open'); cmdInput.value = '';
+        list = [...actions]; sel = 0; renderCmd();
         setTimeout(() => cmdInput.focus(), 20);
       }
 
-      cmdTrigger.addEventListener('click', openCmd);
-      cmdOverlay.addEventListener('click', (e) => {
-        if (e.target === cmdOverlay) cmdOverlay.classList.remove('open');
-      });
-
+      document.getElementById('cmdTrigger').addEventListener('click', openCmd);
+      cmdOverlay.addEventListener('click', (e) => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
       cmdInput.addEventListener('input', () => {
         const q = cmdInput.value.trim().toLowerCase();
         list = actions.filter((a) => a.name.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
-        sel = 0;
-        renderCmd();
+        sel = 0; renderCmd();
       });
 
       document.addEventListener('keydown', (e) => {
@@ -3037,20 +2737,11 @@
           return;
         }
         if (!cmdOverlay.classList.contains('open')) return;
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          sel = (sel + 1) % Math.max(1, list.length);
-          renderCmd();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          sel = (sel - 1 + list.length) % Math.max(1, list.length);
-          renderCmd();
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          execCmd(sel);
-        }
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, list.length); renderCmd(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + list.length) % Math.max(1, list.length); renderCmd(); }
+        else if (e.key === 'Enter') { e.preventDefault(); execCmd(sel); }
       });
     })();
   </script>
 </body>
-</html>
+</html>	
